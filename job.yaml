@@ -1,0 +1,25 @@
+apiVersion: batch/v1
+kind: Job
+
+metadata:
+  name: cats-vs-dogs-report
+
+spec:
+  template:
+    spec:
+      containers:
+        - name: report-container
+          image: busybox:1.36
+          command: ["/bin/sh", "-c"]
+          args:
+            - |
+              echo "Cats vs Dogs Application Maintenance Report"
+              echo "-------------------------------------------"
+              echo "Application: Cats vs Dogs"
+              echo "Task: One-time background maintenance check"
+              echo "Status: Completed successfully"
+              echo "Report generated."
+
+      restartPolicy: Never
+
+  backoffLimit: 2

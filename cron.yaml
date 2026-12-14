@@ -1,0 +1,26 @@
+cat > cronjob.yaml <<'EOF'
+apiVersion: batch/v1
+kind: CronJob
+
+metadata:
+  name: cats-vs-dogs-cleanup
+
+spec:
+  schedule: "*/1 * * * *"
+
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+            - name: cleanup-container
+              image: busybox:1.36
+              command: ["/bin/sh", "-c"]
+              args:
+                - |
+                  echo "Cats vs Dogs Scheduled Maintenance"
+                  echo "Checking application temporary files..."
+                  echo "Cleanup task completed successfully."
+
+          restartPolicy: Never
+EOF
